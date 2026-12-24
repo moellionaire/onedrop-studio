@@ -84,7 +84,8 @@ body{background:var(--bg)}
 .detailShot figcaption span{font:9px var(--mono);letter-spacing:.15em}
 .detailShot figcaption b{font-size:14px;font-weight:500;letter-spacing:.01em}
 @media(max-width:760px){.detailGrid{grid-template-columns:1fr 1fr;gap:9px}.detailShot,.detailShot--wide{aspect-ratio:4/5;grid-column:auto}.detailShot:first-child{grid-column:1/-1;aspect-ratio:5/4}.detailShot:last-child{grid-column:1/-1;aspect-ratio:5/4}.detailShot figcaption{left:12px;bottom:12px}.detailShot figcaption b{font-size:12px}}
-\n
+
+
 /* ONEDROP brand palette: CITRUS capsule */
 :root{
  --bg:#fbf7ed;--paper:#fffdf8;--ink:#29271f;--muted:#817a68;--line:#e7dfcf;
@@ -119,7 +120,8 @@ body{background:var(--bg);color:var(--ink)}
 .bagcount{background:#eee4a9;color:#29271f}
 .btn:hover{background:#e8d7a1;color:#29271f;border-color:#e8d7a1}
 @media(max-width:650px){.header{background:#fbf7edef}}
-\n</style>
+
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Brand","name":"ONEDROP","description":"Independent limited-release clothing label","url":"https://onedrop-studio.pages.dev","sameAs":["https://www.instagram.com/onedrop.az/"]}</script>
 </head>
 <body>
@@ -153,7 +155,8 @@ body{background:var(--bg);color:var(--ink)}
   </div>
   <p class="photoNote" data-t="detailNote">MATERIAL STUDIES · EDITORIAL REFERANSLAR · YEKUN PARÇA VƏ TİKİŞLƏR İSTEHSAL NÜMUNƏSİ İLƏ TƏSDİQLƏNƏCƏK</p>
 </section>
-\n<section class="section" id="philosophy"><div class="manifesto"><div><div class="eyebrow">THE ONEDROP IDEA</div><h2 data-t="manifestoTitle">AZ, AMMA<br>DƏQİQ.</h2></div><div class="manifestoCopy" data-t="manifestoCopy">ONEDROP hər şeyi daha çox etməyə çalışan dünyaya kiçik bir alternativdir. Bizim üçün geyim səs-küy deyil, <strong>şəxsi ifadənin sakit formasıdır.</strong><br><br>Bir konsept. Bir rəng hekayəsi. Bir kiçik detal. Hər drop məhduddur və bitdikdən sonra yenidən istehsal olunmur.</div></div>
+
+<section class="section" id="philosophy"><div class="manifesto"><div><div class="eyebrow">THE ONEDROP IDEA</div><h2 data-t="manifestoTitle">AZ, AMMA<br>DƏQİQ.</h2></div><div class="manifestoCopy" data-t="manifestoCopy">ONEDROP hər şeyi daha çox etməyə çalışan dünyaya kiçik bir alternativdir. Bizim üçün geyim səs-küy deyil, <strong>şəxsi ifadənin sakit formasıdır.</strong><br><br>Bir konsept. Bir rəng hekayəsi. Bir kiçik detal. Hər drop məhduddur və bitdikdən sonra yenidən istehsal olunmur.</div></div>
 <div class="principles"><div class="principle"><b>01 / LESS</b><p data-t="principle1">Lazımsız detal yoxdur. Hər elementin öz səbəbi var.</p></div><div class="principle"><b>02 / FOCUS</b><p data-t="principle2">Hər kolleksiya bir ideya və vahid rəng hekayəsi üzərində qurulur.</p></div><div class="principle"><b>03 / LIMITED</b><p data-t="principle3">Kiçik buraxılışlar. Məhdud say. Təkrar istehsal yoxdur.</p></div></div></section>
 <section class="section" id="next"><div class="nextHead"><div><div class="eyebrow">WHAT'S NEXT</div><h2 data-t="nextTitle">NEXT DROPS.</h2></div><p class="sectionHead" style="max-width:280px;color:var(--muted);font-size:12px;line-height:1.8" data-t="nextText">Növbəti ideyalar artıq formalaşır. Hələlik isə səbr.</p></div><div class="nextGrid"><div class="nextCard"><p>DROP 002 / COMING LATER</p><h3>OASIS.</h3><p data-t="oasisText">SƏKİN TONLAR · YENİ FORMALAR</p></div><div class="nextCard"><p>DROP 003 / COMING LATER</p><h3>COSMOS.</h3><p data-t="cosmosText">DƏRİN RƏNGLƏR · GECƏ İLHAMLI</p></div></div></section>
 <section class="faq" id="faq"><div class="faqGrid"><div><div class="eyebrow">GOOD TO KNOW</div><h2>Q&A.</h2><p class="cartNote" data-t="faqIntro">Sifariş verməzdən əvvəl bilməli olduğun əsas detallar.</p></div><div>
@@ -203,5 +206,84 @@ $('#menuBtn').onclick=()=>{const nav=$('#navlinks'),open=nav.classList.toggle('s
 $('#openSizeGuide').onclick=()=>{$('#sizeOverlay').classList.add('open');$('#sizeOverlay').setAttribute('aria-hidden','false')};$('#closeSize').onclick=()=>$('#sizeOverlay').classList.remove('open');$('#sizeOverlay').addEventListener('click',e=>{if(e.target.id==='sizeOverlay')$('#sizeOverlay').classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProduct();closeBag();$('#sizeOverlay').classList.remove('open')}});
 loadCart();setLanguage('AZ');renderCart();
+</script>
+
+<script>
+/* Complete interface localisation layer: AZ / EN / RU */
+(()=>{
+const copy={
+AZ:{
+title:'ONEDROP — Az, amma dəqiq.',description:'ONEDROP — düşünülmüş gündəlik geyimlər və məhdud sayda buraxılışlar.',
+eyebrow1:'MÜSTƏQİL GEYİM BRENDİ · 2026-DAN',campaign:'KAMPANİYA ARAŞDIRMASI / 001',restraint:'SADƏLİYİN ARAŞDIRILMASI · 2026',
+drop:'BURAXILIŞ 001 / 2026',tag1:'STUDİYA / 01',tag2:'STUDİYA / 02',tag3:'STUDİYA / 03',
+fabric:'AĞIR ÜÇSAPLI PAMBIQ · 3 SAPLI',cotton:'PREMIUM PAMBIQ · GÜNDƏLİK KƏSİM',
+photoNote:'STUDİYA FOTOSU · VİZUAL İSTİQAMƏT ÜÇÜN NÜMUNƏ · YEKUN MƏHSUL İSTEHSAL NÜMUNƏSİ İLƏ TƏSDİQLƏNƏCƏK',
+material:'MATERIAL / QURULUŞ / TAMAMLAMA',texture:'01 / TOXUMA',soft:'02 / YUMŞAQLIQ',weave:'03 / QURULUŞ',drape:'04 / DÜŞÜM',study:'05 / MATERIAL ARAŞDIRMASI',
+less:'01 / AZ',focus:'02 / DİQQƏT',limited:'03 / MƏHDUD',whatsNext:'NÖVBƏTİLƏR',later:'BURAXILIŞ 002 / SONRA',third:'BURAXILIŞ 003 / SONRA',
+faqEyebrow:'BİLMƏYƏ DƏYƏR',contactEyebrow:'GƏL, DANIŞAQ / @ONEDROP.AZ',footerLine:'AZ, AMMA DƏQİQ.',copyright:'© 2026 ONEDROP STUDİO',
+fit:'Rahat, sərbəst kəsim',home:'Ana səhifə',close:'Bağla',remove:'Məhsulu sil',
+heroAlt:'ONEDROP üçün minimal studiya geyim kompozisiyası',hoodieAlt1:'CITRUS 01 üçün açıq limon tonunda kapüşonlu geyim studiya kompozisiyası',hoodieAlt2:'CITRUS 02 üçün yumşaq narıncı tonunda kapüşonlu geyim studiya kompozisiyası',teeAlt:'CITRUS 03 üçün pambıq köynəyin studiya kompozisiyası',
+detailAlt1:'Pambıq parçanın toxumasının yaxından görünüşü',detailAlt2:'Yumşaq pambıq parçanın səthinin yaxından görünüşü',detailAlt3:'Trikotaj toxumanın quruluşunun yaxından görünüşü',detailAlt4:'Parçanın təbii qatlarının yaxından görünüşü',detailAlt5:'Təbii pambıq materialının yaxından görünüşü'
+},
+EN:{
+title:'ONEDROP — Less, but intentional.',description:'ONEDROP — considered everyday clothing and limited releases.',
+eyebrow1:'INDEPENDENT CLOTHING LABEL · EST. 2026',campaign:'CAMPAIGN STUDY / 001',restraint:'A STUDY IN RESTRAINT · 2026',
+drop:'RELEASE 001 / 2026',tag1:'STUDIO / 01',tag2:'STUDIO / 02',tag3:'STUDIO / 03',
+fabric:'HEAVYWEIGHT 3-THREAD COTTON',cotton:'PREMIUM COTTON · EVERYDAY FIT',
+photoNote:'STUDIO PHOTOGRAPHY · VISUAL DIRECTION ONLY · FINAL GARMENTS TO BE CONFIRMED WITH PRODUCTION SAMPLES',
+material:'MATERIAL / CONSTRUCTION / FINISH',texture:'01 / TEXTURE',soft:'02 / SOFTNESS',weave:'03 / STRUCTURE',drape:'04 / DRAPE',study:'05 / MATERIAL STUDY',
+less:'01 / LESS',focus:'02 / FOCUS',limited:'03 / LIMITED',whatsNext:"WHAT'S NEXT",later:'RELEASE 002 / COMING LATER',third:'RELEASE 003 / COMING LATER',
+faqEyebrow:'GOOD TO KNOW',contactEyebrow:"LET'S TALK / @ONEDROP.AZ",footerLine:'LESS, BUT BETTER.',copyright:'© 2026 ONEDROP STUDIO',
+fit:'Relaxed fit',home:'Home page',close:'Close',remove:'Remove item',
+heroAlt:'Minimal studio clothing composition for ONEDROP',hoodieAlt1:'Studio composition of a pale lemon hoodie for CITRUS 01',hoodieAlt2:'Studio composition of a soft orange hoodie for CITRUS 02',teeAlt:'Studio composition of a cotton T-shirt for CITRUS 03',
+detailAlt1:'Close-up of cotton fabric texture',detailAlt2:'Close-up of a soft cotton fabric surface',detailAlt3:'Close-up of knitted fabric structure',detailAlt4:'Close-up of natural fabric folds',detailAlt5:'Close-up study of natural cotton material'
+},
+RU:{
+title:'ONEDROP — Меньше, но точнее.',description:'ONEDROP — продуманная повседневная одежда и ограниченные выпуски.',
+eyebrow1:'НЕЗАВИСИМЫЙ БРЕНД ОДЕЖДЫ · С 2026 ГОДА',campaign:'ИССЛЕДОВАНИЕ КАМПАНИИ / 001',restraint:'ИССЛЕДОВАНИЕ ЛАКОНИЧНОСТИ · 2026',
+drop:'ВЫПУСК 001 / 2026',tag1:'СТУДИЯ / 01',tag2:'СТУДИЯ / 02',tag3:'СТУДИЯ / 03',
+fabric:'ПЛОТНЫЙ ТРЁХНИТОЧНЫЙ ХЛОПОК',cotton:'ПРЕМИАЛЬНЫЙ ХЛОПОК · ПОВСЕДНЕВНЫЙ КРОЙ',
+photoNote:'СТУДИЙНАЯ ФОТОСЪЁМКА · ВИЗУАЛЬНЫЙ РЕФЕРЕНС · ФИНАЛЬНЫЕ ИЗДЕЛИЯ БУДУТ ПОДТВЕРЖДЕНЫ ПРОИЗВОДСТВЕННЫМИ ОБРАЗЦАМИ',
+material:'МАТЕРИАЛ / КОНСТРУКЦИЯ / ОТДЕЛКА',texture:'01 / ФАКТУРА',soft:'02 / МЯГКОСТЬ',weave:'03 / СТРУКТУРА',drape:'04 / ДРАПИРОВКА',study:'05 / ИЗУЧЕНИЕ МАТЕРИАЛА',
+less:'01 / МЕНЬШЕ',focus:'02 / ФОКУС',limited:'03 / ОГРАНИЧЕННЫЙ ТИРАЖ',whatsNext:'ЧТО ДАЛЬШЕ',later:'ВЫПУСК 002 / ПОЗЖЕ',third:'ВЫПУСК 003 / ПОЗЖЕ',
+faqEyebrow:'ПОЛЕЗНО ЗНАТЬ',contactEyebrow:'ДАВАЙТЕ ОБСУДИМ / @ONEDROP.AZ',footerLine:'МЕНЬШЕ, НО ТОЧНЕЕ.',copyright:'© 2026 ONEDROP STUDIO',
+fit:'Свободный крой',home:'Главная',close:'Закрыть',remove:'Удалить товар',
+heroAlt:'Минималистичная студийная композиция одежды ONEDROP',hoodieAlt1:'Студийная композиция худи бледно-лимонного оттенка CITRUS 01',hoodieAlt2:'Студийная композиция худи мягкого оранжевого оттенка CITRUS 02',teeAlt:'Студийная композиция хлопковой футболки CITRUS 03',
+detailAlt1:'Крупный план фактуры хлопковой ткани',detailAlt2:'Крупный план мягкой поверхности хлопковой ткани',detailAlt3:'Крупный план структуры трикотажа',detailAlt4:'Крупный план естественных складок ткани',detailAlt5:'Крупный план натурального хлопкового материала'
+}};
+const selectors={
+'.heroCopy>.eyebrow':'eyebrow1','.visualLabel':'campaign','.visualIndex':'restraint',
+'#collection .sectionHead .eyebrow':'drop','.product:nth-child(1) .productTag':'tag1','.product:nth-child(2) .productTag':'tag2','.product:nth-child(3) .productTag':'tag3',
+'.product:nth-child(1) .productInfo p':'fabric','.product:nth-child(2) .productInfo p':'fabric','.product:nth-child(3) .productInfo p':'cotton',
+'#collection>.photoNote':'photoNote','#detail-studies .sectionHead .eyebrow':'material',
+'.detailShot:nth-child(1) figcaption span':'texture','.detailShot:nth-child(2) figcaption span':'soft','.detailShot:nth-child(3) figcaption span':'weave','.detailShot:nth-child(4) figcaption span':'drape','.detailShot:nth-child(5) figcaption span':'study',
+'.principle:nth-child(1) b':'less','.principle:nth-child(2) b':'focus','.principle:nth-child(3) b':'limited',
+'#next .nextHead .eyebrow':'whatsNext','.nextCard:nth-child(1)>p:first-child':'later','.nextCard:nth-child(2)>p:first-child':'third',
+'#faq .eyebrow':'faqEyebrow','.contact .eyebrow':'contactEyebrow','.footerBrand>p':'copyright'
+};
+function apply(l){
+const d=copy[l];if(!d)return;
+Object.entries(selectors).forEach(([sel,key])=>{const el=document.querySelector(sel);if(el)el.textContent=d[key]});
+document.title=d.title;
+const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=d.description;
+const ogt=document.querySelector('meta[property="og:title"]');if(ogt)ogt.content=d.title;
+const ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.content=d.description;
+const html=document.documentElement;html.lang=l.toLowerCase();
+const alts=['heroAlt','hoodieAlt1','hoodieAlt2','teeAlt','detailAlt1','detailAlt2','detailAlt3','detailAlt4','detailAlt5'];
+const imgs=[document.querySelector('.heroVisual img'),...document.querySelectorAll('.productImage img'),...document.querySelectorAll('.detailShot img')];
+imgs.forEach((img,i)=>{if(img)img.alt=d[alts[i]]});
+document.querySelectorAll('.product').forEach((el,i)=>el.setAttribute('aria-label',products[i].name[l]));
+document.querySelector('#menuBtn')?.setAttribute('aria-label',l==='AZ'?'Menyunu aç':l==='EN'?'Open menu':'Открыть меню');
+document.querySelector('#closeProduct')?.setAttribute('aria-label',d.close);
+document.querySelector('#closeSize')?.setAttribute('aria-label',d.close);
+document.querySelector('#closeBag')?.setAttribute('aria-label',d.close);
+document.querySelectorAll('[data-remove]').forEach(b=>b.setAttribute('aria-label',d.remove));
+document.querySelectorAll('#sizeGuide tbody tr td:nth-child(2)').forEach(td=>td.textContent=d.fit);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lang)));
+const old=window.setLanguage;
+if(typeof old==='function')window.setLanguage=function(l){old(l);apply(l)};
+apply(window.lang||'AZ');
+})();
 </script>
 </body></html>
