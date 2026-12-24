@@ -145,7 +145,7 @@ body{background:var(--bg);color:var(--ink)}
 <div class="announcement" data-t="announcement">CITRUS 001 · MƏHDUD SAYDA BURAXILIŞ · TƏKRAR İSTEHSAL YOXDUR</div>
 <header class="header"><a class="brand" href="#" aria-label="ONEDROP home">ONE<span>DROP</span></a>
 <nav class="navlinks" id="navlinks"><a href="#collection" data-t="navCollection">KOLLEKSİYA</a><a href="#philosophy" data-t="navPhilosophy">FƏLSƏFƏ</a><a href="#next" data-t="navNext">NÖVBƏTİ DROP</a><a href="#faq" data-t="navFaq">FAQ</a></nav>
-<div class="navright"><button class="language active" data-lang="AZ">AZ</button><button class="language" data-lang="EN">EN</button><button class="language" data-lang="RU">RU</button><button class="bagbtn" id="openBag"><span data-t="bag">ÇANTA</span><span class="bagcount" id="bagCount">0</span></button><button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button></div>
+<div class="navright"><button class="language active" data-lang="AZ">AZ</button><button class="language" data-lang="EN">EN</button><button class="language" data-lang="RU">RU</button><button class="bagbtn" id="openBag"><span data-t="bag">SƏBƏT</span><span class="bagcount" id="bagCount">0</span></button><button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </header>
 <main>
 <section class="hero"><div class="heroCopy"><div class="eyebrow">INDEPENDENT CLOTHING LABEL · EST. 2026</div><h1>LESS,<br><em>but</em><br>better.</h1><p class="heroText" data-t="heroText">Az söz. Düşünülmüş forma. Hər buraxılış bir ideya ətrafında qurulur və məhdud sayda hazırlanır.</p><div class="actions"><a class="btn dark" href="#collection" data-t="explore">DROP-U KƏŞF ET ↗</a><a class="btn" href="#philosophy" data-t="about">FƏLSƏFƏMİZ</a></div></div>
@@ -397,7 +397,7 @@ function orderSummary(){
  const d=checkoutCopy[activeLang()]||checkoutCopy.AZ;
  const lines=['ONEDROP / '+(activeLang()==='AZ'?'SİFARİŞ':activeLang()==='RU'?'ЗАКАЗ':'ORDER'),''];
  let total=0;
- cart.forEach((x,i)=>{const p=products[x.i];total+=p.price;lines.push((i+1)+'. '+p.name[lang]+' | '+d.size+': '+x.size+' | '+p.price+' AZN | '+p.id)});
+ const grouped=[];cart.forEach(x=>{const key=x.i+'|'+x.size;let g=grouped.find(v=>v.key===key);if(!g){g={key,i:x.i,size:x.size,qty:0};grouped.push(g)}g.qty++});grouped.forEach((g,i)=>{const p=products[g.i];total+=p.price*g.qty;lines.push((i+1)+'. '+p.name[lang]+' | '+d.size+': '+g.size+' | '+d.qty+': '+g.qty+' | '+(p.price*g.qty)+' AZN | '+p.id)});
  const val=id=>$id(id).value.trim();
  lines.push('',d.buyer+': '+val('buyerName'),d.phone+': '+val('buyerPhone'),d.city+': '+val('buyerCity'),d.deliveryLabel+': '+(val('buyerDelivery')==='pickup'?d.pickupValue:d.courierValue),d.addressLabel+': '+val('buyerAddress'),d.paymentLabel+': '+(val('buyerPayment')==='transfer'?d.transferValue:d.cashValue));
  if(val('buyerNote'))lines.push(d.noteLabel+': '+val('buyerNote'));
@@ -420,7 +420,7 @@ $id('copyOrder').onclick=openCheckout;
 $id('closeCheckout').onclick=closeCheckout;
 $id('backToCart').onclick=closeCheckout;
 $id('checkoutOverlay').addEventListener('click',e=>{if(e.target.id==='checkoutOverlay')closeCheckout()});
-$id('checkoutForm').addEventListener('submit',e=>{
+$id('buyerDelivery').addEventListener('change',()=>{$id('buyerAddress').required=$id('buyerDelivery').value!=='pickup';$id('buyerAddress').placeholder=$id('buyerDelivery').value==='pickup'?'—':'Küçə, bina, mənzil'});\n$id('checkoutForm').addEventListener('submit',e=>{
  e.preventDefault();
  if(!e.currentTarget.reportValidity())return;
  currentOrder=orderSummary();
