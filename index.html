@@ -218,7 +218,7 @@ eyebrow1:'MÜSTƏQİL GEYİM BRENDİ · 2026-DAN',campaign:'KAMPANİYA ARAŞDIRM
 drop:'BURAXILIŞ 001 / 2026',tag1:'STUDİYA / 01',tag2:'STUDİYA / 02',tag3:'STUDİYA / 03',
 fabric:'AĞIR ÜÇSAPLI PAMBIQ · 3 SAPLI',cotton:'PREMIUM PAMBIQ · GÜNDƏLİK KƏSİM',
 photoNote:'STUDİYA FOTOSU · VİZUAL İSTİQAMƏT ÜÇÜN NÜMUNƏ · YEKUN MƏHSUL İSTEHSAL NÜMUNƏSİ İLƏ TƏSDİQLƏNƏCƏK',
-material:'MATERIAL / QURULUŞ / TAMAMLAMA',texture:'01 / TOXUMA',soft:'02 / YUMŞAQLIQ',weave:'03 / QURULUŞ',drape:'04 / DÜŞÜM',study:'05 / MATERIAL ARAŞDIRMASI',
+material:'MATERIAL / QURULUŞ / TAMAMLAMA',ideaEyebrow:'ONEDROP İDEYASI',brandHome:'ONEDROP ana səhifə',texture:'01 / TOXUMA',soft:'02 / YUMŞAQLIQ',weave:'03 / QURULUŞ',drape:'04 / DÜŞÜM',study:'05 / MATERIAL ARAŞDIRMASI',
 less:'01 / AZ',focus:'02 / DİQQƏT',limited:'03 / MƏHDUD',whatsNext:'NÖVBƏTİLƏR',later:'BURAXILIŞ 002 / SONRA',third:'BURAXILIŞ 003 / SONRA',
 faqEyebrow:'BİLMƏYƏ DƏYƏR',contactEyebrow:'GƏL, DANIŞAQ / @ONEDROP.AZ',footerLine:'AZ, AMMA DƏQİQ.',copyright:'© 2026 ONEDROP STUDİO',
 fit:'Rahat, sərbəst kəsim',home:'Ana səhifə',close:'Bağla',remove:'Məhsulu sil',
@@ -231,7 +231,7 @@ eyebrow1:'INDEPENDENT CLOTHING LABEL · EST. 2026',campaign:'CAMPAIGN STUDY / 00
 drop:'RELEASE 001 / 2026',tag1:'STUDIO / 01',tag2:'STUDIO / 02',tag3:'STUDIO / 03',
 fabric:'HEAVYWEIGHT 3-THREAD COTTON',cotton:'PREMIUM COTTON · EVERYDAY FIT',
 photoNote:'STUDIO PHOTOGRAPHY · VISUAL DIRECTION ONLY · FINAL GARMENTS TO BE CONFIRMED WITH PRODUCTION SAMPLES',
-material:'MATERIAL / CONSTRUCTION / FINISH',texture:'01 / TEXTURE',soft:'02 / SOFTNESS',weave:'03 / STRUCTURE',drape:'04 / DRAPE',study:'05 / MATERIAL STUDY',
+material:'MATERIAL / CONSTRUCTION / FINISH',ideaEyebrow:'THE ONEDROP IDEA',brandHome:'ONEDROP home page',texture:'01 / TEXTURE',soft:'02 / SOFTNESS',weave:'03 / STRUCTURE',drape:'04 / DRAPE',study:'05 / MATERIAL STUDY',
 less:'01 / LESS',focus:'02 / FOCUS',limited:'03 / LIMITED',whatsNext:"WHAT'S NEXT",later:'RELEASE 002 / COMING LATER',third:'RELEASE 003 / COMING LATER',
 faqEyebrow:'GOOD TO KNOW',contactEyebrow:"LET'S TALK / @ONEDROP.AZ",footerLine:'LESS, BUT BETTER.',copyright:'© 2026 ONEDROP STUDIO',
 fit:'Relaxed fit',home:'Home page',close:'Close',remove:'Remove item',
@@ -244,7 +244,7 @@ eyebrow1:'НЕЗАВИСИМЫЙ БРЕНД ОДЕЖДЫ · С 2026 ГОДА',ca
 drop:'ВЫПУСК 001 / 2026',tag1:'СТУДИЯ / 01',tag2:'СТУДИЯ / 02',tag3:'СТУДИЯ / 03',
 fabric:'ПЛОТНЫЙ ТРЁХНИТОЧНЫЙ ХЛОПОК',cotton:'ПРЕМИАЛЬНЫЙ ХЛОПОК · ПОВСЕДНЕВНЫЙ КРОЙ',
 photoNote:'СТУДИЙНАЯ ФОТОСЪЁМКА · ВИЗУАЛЬНЫЙ РЕФЕРЕНС · ФИНАЛЬНЫЕ ИЗДЕЛИЯ БУДУТ ПОДТВЕРЖДЕНЫ ПРОИЗВОДСТВЕННЫМИ ОБРАЗЦАМИ',
-material:'МАТЕРИАЛ / КОНСТРУКЦИЯ / ОТДЕЛКА',texture:'01 / ФАКТУРА',soft:'02 / МЯГКОСТЬ',weave:'03 / СТРУКТУРА',drape:'04 / ДРАПИРОВКА',study:'05 / ИЗУЧЕНИЕ МАТЕРИАЛА',
+material:'МАТЕРИАЛ / КОНСТРУКЦИЯ / ОТДЕЛКА',ideaEyebrow:'ИДЕЯ ONEDROP',brandHome:'Главная страница ONEDROP',texture:'01 / ФАКТУРА',soft:'02 / МЯГКОСТЬ',weave:'03 / СТРУКТУРА',drape:'04 / ДРАПИРОВКА',study:'05 / ИЗУЧЕНИЕ МАТЕРИАЛА',
 less:'01 / МЕНЬШЕ',focus:'02 / ФОКУС',limited:'03 / ОГРАНИЧЕННЫЙ ТИРАЖ',whatsNext:'ЧТО ДАЛЬШЕ',later:'ВЫПУСК 002 / ПОЗЖЕ',third:'ВЫПУСК 003 / ПОЗЖЕ',
 faqEyebrow:'ПОЛЕЗНО ЗНАТЬ',contactEyebrow:'ДАВАЙТЕ ОБСУДИМ / @ONEDROP.AZ',footerLine:'МЕНЬШЕ, НО ТОЧНЕЕ.',copyright:'© 2026 ONEDROP STUDIO',
 fit:'Свободный крой',home:'Главная',close:'Закрыть',remove:'Удалить товар',
@@ -252,7 +252,7 @@ heroAlt:'Минималистичная студийная композиция 
 detailAlt1:'Крупный план фактуры хлопковой ткани',detailAlt2:'Крупный план мягкой поверхности хлопковой ткани',detailAlt3:'Крупный план структуры трикотажа',detailAlt4:'Крупный план естественных складок ткани',detailAlt5:'Крупный план натурального хлопкового материала'
 }};
 const selectors={
-'.heroCopy>.eyebrow':'eyebrow1','.visualLabel':'campaign','.visualIndex':'restraint',
+'.heroCopy>.eyebrow':'eyebrow1','.manifesto .eyebrow':'ideaEyebrow','.visualLabel':'campaign','.visualIndex':'restraint',
 '#collection .sectionHead .eyebrow':'drop','.product:nth-child(1) .productTag':'tag1','.product:nth-child(2) .productTag':'tag2','.product:nth-child(3) .productTag':'tag3',
 '.product:nth-child(1) .productInfo p':'fabric','.product:nth-child(2) .productInfo p':'fabric','.product:nth-child(3) .productInfo p':'cotton',
 '#collection>.photoNote':'photoNote','#detail-studies .sectionHead .eyebrow':'material',
@@ -272,6 +272,7 @@ const faq=document.querySelector('#faq h2');if(faq)faq.textContent=d.faqHeading;
 const sizeEyebrow=document.querySelector('#sizeOverlay .eyebrow');if(sizeEyebrow)sizeEyebrow.textContent=d.sizeEyebrow;
 const bagEyebrow=document.querySelector('#bagDrawer .eyebrow');if(bagEyebrow)bagEyebrow.textContent=d.bagEyebrow;
 const code=document.querySelector('#dialogCode');if(code)code.textContent=products[activeProduct].id+' / '+d.dropLabel+' 001';
+const schema=document.querySelector('script[type=\"application/ld+json\"]');if(schema){try{const data=JSON.parse(schema.textContent);data.description=d.description;data.url='https://onedrop-studio.vercel.app';schema.textContent=JSON.stringify(data)}catch(e){}}
 const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=d.description;
 const ogt=document.querySelector('meta[property="og:title"]');if(ogt)ogt.content=d.title;
 const ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.content=d.description;
@@ -280,6 +281,7 @@ const alts=['heroAlt','hoodieAlt1','hoodieAlt2','teeAlt','detailAlt1','detailAlt
 const imgs=[document.querySelector('.heroVisual img'),...document.querySelectorAll('.productImage img'),...document.querySelectorAll('.detailShot img')];
 imgs.forEach((img,i)=>{if(img)img.alt=d[alts[i]]});
 document.querySelectorAll('.product').forEach((el,i)=>el.setAttribute('aria-label',products[i].name[l]));
+document.querySelector('.header .brand')?.setAttribute('aria-label',d.brandHome);
 document.querySelector('#menuBtn')?.setAttribute('aria-label',l==='AZ'?'Menyunu aç':l==='EN'?'Open menu':'Открыть меню');
 document.querySelector('#closeProduct')?.setAttribute('aria-label',d.close);
 document.querySelector('#closeSize')?.setAttribute('aria-label',d.close);
