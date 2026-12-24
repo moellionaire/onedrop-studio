@@ -84,6 +84,41 @@ body{background:var(--bg)}
 .detailShot figcaption span{font:9px var(--mono);letter-spacing:.15em}
 .detailShot figcaption b{font-size:14px;font-weight:500;letter-spacing:.01em}
 @media(max-width:760px){.detailGrid{grid-template-columns:1fr 1fr;gap:9px}.detailShot,.detailShot--wide{aspect-ratio:4/5;grid-column:auto}.detailShot:first-child{grid-column:1/-1;aspect-ratio:5/4}.detailShot:last-child{grid-column:1/-1;aspect-ratio:5/4}.detailShot figcaption{left:12px;bottom:12px}.detailShot figcaption b{font-size:12px}}
+\n
+/* ONEDROP brand palette: CITRUS capsule */
+:root{
+ --bg:#fbf7ed;--paper:#fffdf8;--ink:#29271f;--muted:#817a68;--line:#e7dfcf;
+ --lime:#e8dfad;--mono:'DM Mono',monospace;--sans:Manrope,Arial,sans-serif;
+ --citrus-lemon:#eee4a9;--citrus-orange:#efc19a;--citrus-cream:#f5edda;
+}
+body{background:var(--bg);color:var(--ink)}
+.announcement{background:#29271f;color:#fbf7ed}
+.header{background:#fbf7eded;border-color:#e7dfcf}
+.heroVisual,.productImage,.dialogImage{background:#f0e9d8}
+.heroVisual img,.productImage img,.dialogImage img{filter:saturate(.9) contrast(.98)}
+.visualLabel,.visualIndex{background:#fbf7ed;color:#514a3d}
+.productTag{background:#eee4a9;color:#393426}
+.product:nth-child(1) .productImage{background:#f1e9c9}
+.product:nth-child(2) .productImage{background:#f1ddc9}
+.product:nth-child(3) .productImage{background:#f5edda}
+.detailStudies{background:#f6f0e3}
+.detailShot{background:#efe5cc}
+.detailShot:nth-child(2){background:#f3e8c7}
+.detailShot:nth-child(3){background:#f1dfcb}
+.detailShot:nth-child(4){background:#f4ead6}
+.detailShot:nth-child(5){background:#f1e5ce}
+.detailShot img{filter:saturate(.76) sepia(.08) contrast(.99)}
+.manifestoCopy strong{background:transparent;text-decoration-color:#d7b85f}
+.nextCard,.nextCard:nth-child(2){background:#f2e9ce}
+.nextCard:nth-child(2){background:#f3dfc9}
+.nextCard:after{border-color:#d5c28f}
+.contact{background:#eee4b9}
+.contact .btn{background:#29271f;color:#fbf7ed}
+.faq{background:#fbf7ed}
+.dialog{background:#fffdf8}
+.bagcount{background:#eee4a9;color:#29271f}
+.btn:hover{background:#e8d7a1;color:#29271f;border-color:#e8d7a1}
+@media(max-width:650px){.header{background:#fbf7edef}}
 \n</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Brand","name":"ONEDROP","description":"Independent limited-release clothing label","url":"https://onedrop-studio.pages.dev","sameAs":["https://www.instagram.com/onedrop.az/"]}</script>
 </head>
