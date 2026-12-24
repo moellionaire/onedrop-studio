@@ -137,6 +137,7 @@ body{background:var(--bg);color:var(--ink)}
 .checkoutForm.hidden{display:none}
 @media(max-width:600px){.checkoutPanel{padding:22px}.checkoutGrid{grid-template-columns:1fr}.checkoutField.full{grid-column:auto}.checkoutButtons{grid-template-columns:1fr}}
 
+.qtyControl{display:flex;align-items:center;gap:10px;margin-top:9px;font:10px var(--mono)}.qtyControl button{width:23px;height:23px;border:1px solid var(--line);background:transparent;font-size:15px;line-height:1}.qtyControl span{min-width:12px;text-align:center}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Brand","name":"ONEDROP","description":"Independent limited-release clothing label","url":"https://onedrop-studio.pages.dev","sameAs":["https://www.instagram.com/onedrop.az/"]}</script>
 </head>
@@ -244,7 +245,16 @@ function closeProduct(){$('#productOverlay').classList.remove('open');$('#produc
 document.querySelectorAll('.product').forEach(el=>{el.addEventListener('click',()=>openProduct(+el.dataset.product));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProduct(+el.dataset.product)}})});
 $('#closeProduct').onclick=closeProduct;$('#productOverlay').addEventListener('click',e=>{if(e.target.id==='productOverlay')closeProduct()});
 $('#addToBag').onclick=()=>{if(!selectedSize){toast(tr('selectFirst'));return}cart.push({i:activeProduct,size:selectedSize});saveCart();renderCart();closeProduct();toast(tr('added'))};
-function renderCart(){const box=$('#cartItems');$('#bagCount').textContent=cart.length;if(!cart.length){box.innerHTML='<div class="empty">'+tr('empty')+'</div>';$('#cartTotal').textContent='0 ₼';return}box.innerHTML=cart.map((x,n)=>{const p=products[x.i];return '<div class="cartRow"><img src="'+p.image+'" alt=""><div><b>'+p.name[lang]+'</b><small>'+p.id+' · '+tr('sizeWord')+': '+x.size+'<br>'+p.price+' ₼</small></div><button class="remove" data-remove="'+n+'" aria-label="Remove item">×</button></div>'}).join('');$('#cartTotal').textContent=cart.reduce((sum,x)=>sum+products[x.i].price,0)+' ₼';document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);saveCart();renderCart();toast(tr('removed'))})}
+function renderCart(){
+ const box=$('#cartItems');$('#bagCount').textContent=cart.length;
+ if(!cart.length){box.innerHTML='<div class="empty">'+tr('empty')+'</div>';$('#cartTotal').textContent='0 ₼';return}
+ const grouped=[];
+ cart.forEach((x)=>{const key=x.i+'|'+x.size;let g=grouped.find(v=>v.key===key);if(!g){g={key,i:x.i,size:x.size,qty:0};grouped.push(g)}g.qty++});
+ box.innerHTML=grouped.map(g=>{const p=products[g.i];return '<div class="cartRow"><img src="'+p.image+'" alt=""><div><b>'+p.name[lang]+'</b><small>'+p.id+' · '+tr('sizeWord')+': '+g.size+'<br>'+p.price+' ₼</small><div class="qtyControl"><button type="button" data-qty="-1" data-key="'+g.key+'" aria-label="Decrease quantity">−</button><span>'+g.qty+'</span><button type="button" data-qty="1" data-key="'+g.key+'" aria-label="Increase quantity">+</button></div></div><button class="remove" data-remove-key="'+g.key+'" aria-label="Remove item">×</button></div>'}).join('');
+ $('#cartTotal').textContent=cart.reduce((sum,x)=>sum+products[x.i].price,0)+' ₼';
+ document.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>{const [i,size]=b.dataset.key.split('|');if(b.dataset.qty==='1')cart.push({i:+i,size});else{const idx=cart.findIndex(x=>x.i===+i&&x.size===size);if(idx>=0)cart.splice(idx,1)}saveCart();renderCart()});
+ document.querySelectorAll('[data-remove-key]').forEach(b=>b.onclick=()=>{const [i,size]=b.dataset.removeKey.split('|');cart=cart.filter(x=>!(x.i===+i&&x.size===size));saveCart();renderCart();toast(tr('removed'))});
+}
 function openBag(){$('#bagDrawer').classList.add('open');document.body.classList.add('lock');renderCart()}function closeBag(){$('#bagDrawer').classList.remove('open');document.body.classList.remove('lock')}
 $('#openBag').onclick=openBag;$('#closeBag').onclick=closeBag;$('#bagDrawer').addEventListener('click',e=>{if(e.target.id==='bagDrawer')closeBag()});
 $('#copyOrder').onclick=async()=>{if(!cart.length){toast(tr('empty'));return}const lines=[tr('order'),''];cart.forEach((x,i)=>{const p=products[x.i];lines.push((i+1)+'. '+tr('item')+': '+p.name[lang]+' | '+tr('sizeWord')+': '+x.size+' | '+p.price+' AZN | '+p.id)});lines.push('',tr('total')+': '+cart.reduce((sum,x)=>sum+products[x.i].price,0)+' AZN','Instagram: @onedrop.az');const text=lines.join('\n');try{await navigator.clipboard.writeText(text);toast(tr('copied'))}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(tr('copied'))}};
