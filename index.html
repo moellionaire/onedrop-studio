@@ -265,7 +265,13 @@ function apply(l){
 const d=copy[l];if(!d)return;
 Object.entries(selectors).forEach(([sel,key])=>{const el=document.querySelector(sel);if(el)el.textContent=d[key]});
 document.title=d.title;
-const hero=document.querySelector('.hero h1');if(hero)hero.innerHTML=d.heroHeadline;\nconst contact=document.querySelector('.contact h2');if(contact)contact.innerHTML=d.contactHeading;\nconst footer=document.querySelector('.footerBrand>p');if(footer)footer.innerHTML=d.footerBrand;\nconst faq=document.querySelector('#faq h2');if(faq)faq.textContent=d.faqHeading;\nconst sizeEyebrow=document.querySelector('#sizeOverlay .eyebrow');if(sizeEyebrow)sizeEyebrow.textContent=d.sizeEyebrow;\nconst bagEyebrow=document.querySelector('#bagDrawer .eyebrow');if(bagEyebrow)bagEyebrow.textContent=d.bagEyebrow;\nconst code=document.querySelector('#dialogCode');if(code)code.textContent=products[activeProduct].id+' / '+d.dropLabel+' 001';
+const hero=document.querySelector('.hero h1');if(hero)hero.innerHTML=d.heroHeadline;
+const contact=document.querySelector('.contact h2');if(contact)contact.innerHTML=d.contactHeading;
+const footer=document.querySelector('.footerBrand>p');if(footer)footer.innerHTML=d.footerBrand;
+const faq=document.querySelector('#faq h2');if(faq)faq.textContent=d.faqHeading;
+const sizeEyebrow=document.querySelector('#sizeOverlay .eyebrow');if(sizeEyebrow)sizeEyebrow.textContent=d.sizeEyebrow;
+const bagEyebrow=document.querySelector('#bagDrawer .eyebrow');if(bagEyebrow)bagEyebrow.textContent=d.bagEyebrow;
+const code=document.querySelector('#dialogCode');if(code)code.textContent=products[activeProduct].id+' / '+d.dropLabel+' 001';
 const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=d.description;
 const ogt=document.querySelector('meta[property="og:title"]');if(ogt)ogt.content=d.title;
 const ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.content=d.description;
