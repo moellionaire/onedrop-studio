@@ -1,32 +1,41 @@
 # ONEDROP Store
 
-A Cloudflare Pages storefront with a D1-backed order API and a private order dashboard.
+A Cloudflare Pages storefront with a D1-backed order API, private operations dashboard, and per-size stock control.
 
-## Cloudflare Pages setup (required once)
+## One-time Cloudflare setup
 
-1. In Cloudflare Dashboard, open **Workers & Pages → D1 SQL Database → Create** and name it `onedrop-orders`.
-2. Open the new database, select **Console**, and execute the complete SQL in `migrations/0001_initial.sql`.
-3. Open **Workers & Pages → Pages → your ONEDROP project → Settings → Functions → D1 database bindings**.
-4. Add a binding with variable name **DB** and select the `onedrop-orders` database. Save.
-5. In the same Pages project, open **Settings → Variables and Secrets** and add a production secret named **ADMIN_TOKEN**. Use a long random value (at least 32 characters). Do not put it in source code or share it.
-6. Trigger a new production deployment from the `main` branch.
+1. In Cloudflare Dashboard, open **Workers & Pages → D1 SQL Database → Create** and create a database named `onedrop-orders`.
+2. In its SQL Console, execute the full contents of `migrations/0001_initial.sql`.
+3. Execute the full contents of `migrations/0002_inventory.sql`. This adds size-level inventory and database triggers that validate and deduct stock atomically when an order is created.
+4. Open **Workers & Pages → Pages → your ONEDROP project → Settings → Functions → D1 database bindings**.
+5. Add a D1 binding with variable name **DB** and select `onedrop-orders`. Save.
+6. In **Settings → Variables and Secrets**, add a production secret named **ADMIN_TOKEN** with a long random value (at least 32 characters). Never put it in source code or share it in chat.
+7. Trigger a production deployment from the `main` branch.
 
-The API becomes available at `/api/orders`. The private order dashboard is at `/admin.html`. Enter the ADMIN_TOKEN secret in the dashboard to load orders and update their status.
+The API is available at `/api/orders`; inventory is managed at `/api/orders/inventory`. The private dashboard is `/admin.html`.
 
-## Order workflow
+## Before accepting public orders
 
-- Website checkout sends the order to the Pages Function.
-- The server validates customer fields, product IDs, sizes and prices against the D1 catalogue. The browser cannot set the final price.
-- New orders are stored with status `new`.
-- Admin can update status: `new`, `confirmed`, `preparing`, `shipped`, `completed`, `cancelled`.
-- Instagram remains an additional contact channel via `@onedrop.az`. Instagram DMs are not automatically imported into the database; enter those orders manually in the dashboard is not currently supported.
+1. Open `/admin.html`, enter the ADMIN_TOKEN and connect.
+2. Open **Stok idarəetməsi** and enter the real available quantity for each product and size. All sizes start at zero and cannot be ordered until stock is entered.
+3. Confirm the actual product prices in `migrations/0001_initial.sql` before launch. Current prices (89 AZN hoodies, 49 AZN T-shirt) are provisional.
+4. Confirm physical garment measurements, delivery fees, pickup location, and actual product photos against production samples.
 
-## Current payment and fulfilment limits
+## Store workflow
 
-The store currently accepts order requests with cash-on-delivery or bank-transfer preference. It does **not** collect card payments, calculate courier fees, sync courier tracking, or reserve stock by size. Do not describe an order as paid or stock-confirmed until you verify it manually. Payment gateway onboarding and merchant credentials are required before enabling online card payments.
+- Product pages support size selection, cart quantity changes, checkout, and AZ/EN/RU content.
+- The server validates customer fields, active product IDs, sizes, authoritative D1 prices, and per-size stock.
+- A database trigger checks and deducts stock in the same transaction as order creation, protecting against overselling.
+- Orders are saved with status `new`; admin can update status to `confirmed`, `preparing`, `shipped`, `completed`, or `cancelled`.
+- Customer receives an order reference and can copy the summary and open the ONEDROP Instagram DM.
 
-## Catalogue and brand system
+## What is not connected yet
 
-- Current catalogue prices are provisional: hoodies 89 AZN, T-shirt 49 AZN. Confirm before public sales.
-- Confirm garment dimensions and availability against physical production samples.
-- The visual system uses a neutral permanent brand base. Each drop can set its own accent without recoloring the entire storefront.
+- Card payments are not collected. Checkout records cash-on-delivery or bank-transfer preference only. Online payments require a payment provider account, merchant onboarding, and credentials.
+- Instagram DMs are not automatically imported into the order database. Instagram is currently a manual contact/confirmation channel.
+- Courier pricing, courier booking, and tracking are not integrated.
+- No claim of payment or delivery confirmation should be made until checked manually.
+
+## Brand direction
+
+The permanent ONEDROP identity is neutral, editorial and tactile. Individual capsule drops can change their accent and imagery without changing the core brand system.
