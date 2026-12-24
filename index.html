@@ -213,7 +213,7 @@ loadCart();setLanguage('AZ');renderCart();
 (()=>{
 const copy={
 AZ:{
-title:'ONEDROP — Az, amma dəqiq.',description:'ONEDROP — düşünülmüş gündəlik geyimlər və məhdud sayda buraxılışlar.',
+title:'ONEDROP — Az, amma dəqiq.',heroHeadline:'AZ,<br><em>amma</em><br>DƏQİQ.',contactHeading:'BİR BURAXILIŞ.<br><span>SƏNİN ADDIMIN.</span>',footerBrand:'AZ, AMMA DƏQİQ.<br>© 2026 ONEDROP STUDİO',faqHeading:'SUAL-CAVAB',sizeEyebrow:'ONEDROP / ÖLÇÜ BƏLƏDÇİSİ',bagEyebrow:'ONEDROP / SEÇİMİNİZ',dropLabel:'BURAXILIŞ',description:'ONEDROP — düşünülmüş gündəlik geyimlər və məhdud sayda buraxılışlar.',
 eyebrow1:'MÜSTƏQİL GEYİM BRENDİ · 2026-DAN',campaign:'KAMPANİYA ARAŞDIRMASI / 001',restraint:'SADƏLİYİN ARAŞDIRILMASI · 2026',
 drop:'BURAXILIŞ 001 / 2026',tag1:'STUDİYA / 01',tag2:'STUDİYA / 02',tag3:'STUDİYA / 03',
 fabric:'AĞIR ÜÇSAPLI PAMBIQ · 3 SAPLI',cotton:'PREMIUM PAMBIQ · GÜNDƏLİK KƏSİM',
@@ -226,7 +226,7 @@ heroAlt:'ONEDROP üçün minimal studiya geyim kompozisiyası',hoodieAlt1:'CITRU
 detailAlt1:'Pambıq parçanın toxumasının yaxından görünüşü',detailAlt2:'Yumşaq pambıq parçanın səthinin yaxından görünüşü',detailAlt3:'Trikotaj toxumanın quruluşunun yaxından görünüşü',detailAlt4:'Parçanın təbii qatlarının yaxından görünüşü',detailAlt5:'Təbii pambıq materialının yaxından görünüşü'
 },
 EN:{
-title:'ONEDROP — Less, but intentional.',description:'ONEDROP — considered everyday clothing and limited releases.',
+title:'ONEDROP — Less, but intentional.',heroHeadline:'LESS,<br><em>but</em><br>better.',contactHeading:'ONE DROP.<br><span>MAKE YOUR MOVE.</span>',footerBrand:'LESS, BUT BETTER.<br>© 2026 ONEDROP STUDIO',faqHeading:'Q&A.',sizeEyebrow:'ONEDROP / SIZE GUIDE',bagEyebrow:'ONEDROP / YOUR SELECTION',dropLabel:'RELEASE',description:'ONEDROP — considered everyday clothing and limited releases.',
 eyebrow1:'INDEPENDENT CLOTHING LABEL · EST. 2026',campaign:'CAMPAIGN STUDY / 001',restraint:'A STUDY IN RESTRAINT · 2026',
 drop:'RELEASE 001 / 2026',tag1:'STUDIO / 01',tag2:'STUDIO / 02',tag3:'STUDIO / 03',
 fabric:'HEAVYWEIGHT 3-THREAD COTTON',cotton:'PREMIUM COTTON · EVERYDAY FIT',
@@ -239,7 +239,7 @@ heroAlt:'Minimal studio clothing composition for ONEDROP',hoodieAlt1:'Studio com
 detailAlt1:'Close-up of cotton fabric texture',detailAlt2:'Close-up of a soft cotton fabric surface',detailAlt3:'Close-up of knitted fabric structure',detailAlt4:'Close-up of natural fabric folds',detailAlt5:'Close-up study of natural cotton material'
 },
 RU:{
-title:'ONEDROP — Меньше, но точнее.',description:'ONEDROP — продуманная повседневная одежда и ограниченные выпуски.',
+title:'ONEDROP — Меньше, но точнее.',heroHeadline:'МЕНЬШЕ,<br><em>но</em><br>точнее.',contactHeading:'ОДИН ДРОП.<br><span>ТВОЙ СЛЕДУЮЩИЙ ШАГ.</span>',footerBrand:'МЕНЬШЕ, НО ТОЧНЕЕ.<br>© 2026 ONEDROP STUDIO',faqHeading:'ВОПРОСЫ И ОТВЕТЫ',sizeEyebrow:'ONEDROP / ТАБЛИЦА РАЗМЕРОВ',bagEyebrow:'ONEDROP / ВАШ ВЫБОР',dropLabel:'ВЫПУСК',description:'ONEDROP — продуманная повседневная одежда и ограниченные выпуски.',
 eyebrow1:'НЕЗАВИСИМЫЙ БРЕНД ОДЕЖДЫ · С 2026 ГОДА',campaign:'ИССЛЕДОВАНИЕ КАМПАНИИ / 001',restraint:'ИССЛЕДОВАНИЕ ЛАКОНИЧНОСТИ · 2026',
 drop:'ВЫПУСК 001 / 2026',tag1:'СТУДИЯ / 01',tag2:'СТУДИЯ / 02',tag3:'СТУДИЯ / 03',
 fabric:'ПЛОТНЫЙ ТРЁХНИТОЧНЫЙ ХЛОПОК',cotton:'ПРЕМИАЛЬНЫЙ ХЛОПОК · ПОВСЕДНЕВНЫЙ КРОЙ',
@@ -264,7 +264,7 @@ const selectors={
 function apply(l){
 const d=copy[l];if(!d)return;
 Object.entries(selectors).forEach(([sel,key])=>{const el=document.querySelector(sel);if(el)el.textContent=d[key]});
-document.title=d.title;
+document.title=d.title;\nconst hero=document.querySelector('.hero h1');if(hero)hero.innerHTML=d.heroHeadline;\nconst contact=document.querySelector('.contact h2');if(contact)contact.innerHTML=d.contactHeading;\nconst footer=document.querySelector('.footerBrand>p');if(footer)footer.innerHTML=d.footerBrand;\nconst faq=document.querySelector('#faq h2');if(faq)faq.textContent=d.faqHeading;\nconst sizeEyebrow=document.querySelector('#sizeOverlay .eyebrow');if(sizeEyebrow)sizeEyebrow.textContent=d.sizeEyebrow;\nconst bagEyebrow=document.querySelector('#bagDrawer .eyebrow');if(bagEyebrow)bagEyebrow.textContent=d.bagEyebrow;\nconst code=document.querySelector('#dialogCode');if(code)code.textContent=products[activeProduct].id+' / '+d.dropLabel+' 001';
 const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=d.description;
 const ogt=document.querySelector('meta[property="og:title"]');if(ogt)ogt.content=d.title;
 const ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.content=d.description;
