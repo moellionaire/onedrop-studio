@@ -430,7 +430,8 @@ $id('copyOrder').onclick=openCheckout;
 $id('closeCheckout').onclick=closeCheckout;
 $id('backToCart').onclick=closeCheckout;
 $id('checkoutOverlay').addEventListener('click',e=>{if(e.target.id==='checkoutOverlay')closeCheckout()});
-$id('buyerDelivery').addEventListener('change',()=>{$id('buyerAddress').required=$id('buyerDelivery').value!=='pickup';$id('buyerAddress').placeholder=$id('buyerDelivery').value==='pickup'?'—':'Küçə, bina, mənzil'});\n$id('checkoutForm').addEventListener('submit',async e=>{
+$id('buyerDelivery').addEventListener('change',()=>{$id('buyerAddress').required=$id('buyerDelivery').value!=='pickup';$id('buyerAddress').placeholder=$id('buyerDelivery').value==='pickup'?'—':'Küçə, bina, mənzil'});
+$id('checkoutForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!e.currentTarget.reportValidity())return;
  const submit=$id('submitCheckout');
