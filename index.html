@@ -448,7 +448,7 @@ $id('buyerDelivery').addEventListener('change',()=>{$id('buyerAddress').required
   $id('checkoutForm').classList.add('hidden');$id('checkoutSuccess').classList.add('show');
   cart=[];saveCart();renderCart();
  }catch(err){
-  toast(activeLang()==='AZ'?'Sifariş göndərilmədi. Bir az sonra yenidən yoxla.':'Order was not submitted. Please try again.');
+  toast(err.message|| (activeLang()==='AZ'?'Sifariş göndərilmədi. Bir az sonra yenidən yoxla.':'Order was not submitted. Please try again.'));
   console.error(err);
  }finally{
   submit.disabled=false;applyCheckoutLanguage();
