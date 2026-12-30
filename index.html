@@ -273,7 +273,38 @@ body{overflow-x:clip}
 @media(max-width:344px){.header{padding-inline:9px}.brand{font-size:18px}.navright{gap:0}.header .brand:before{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Brand","name":"ONEDROP","description":"Independent limited-release clothing label","url":"https://onedrop-studio.pages.dev","sameAs":["https://www.instagram.com/onedrop.az/"]}</script>
-</head>
+<style>/* Liquid glass and scroll-linked perspective */
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+:root{--lens:#15182b99;--edge-light:#ffffff47;--specular:#ffffff25}
+:is(.header,.site-header,.picker,.project,.lang,.atlas-places,.hero-actions .pill-glass,.hero-actions .text-link,#look,.swatches,.drink-body,.sheet,.drawerPanel,.checkoutPanel,.dialogInfo,.mobile-nav,.filter.active,.open.btn,.theme-toggle,.language-select select,.course,.project .open,.hero .btn.secondary,.drink-tag,.world-card,.tool-links a){
+ background:radial-gradient(ellipse at var(--shine-x,16%) var(--shine-y,0%),var(--specular),transparent 54%),linear-gradient(126deg,#ffffff14,transparent 52%,#ffffff0b),var(--lens)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(175%);backdrop-filter:blur(24px) saturate(175%);
+ border:1px solid var(--edge-light);border-radius:25px;box-shadow:inset 0 1px 1px #fffa,inset 1px 0 1px #ffffff42,inset -1px -2px 3px #ffffff19,0 12px 34px -16px #05091d55
+}
+:is(.lang,.hero-actions .pill-button,.hero-actions .text-link,.hero .btn,.atlas-places,.swatches,.theme-toggle,.language-select select,.project .open){border-radius:50px}
+:is(.header,.site-header){width:min(96%,1450px);margin:10px auto;top:9px;z-index:15}
+:is(.header,.site-header) button,.hero .btn,.hero-actions a,.project .open,.spin{transition:scale .3s cubic-bezier(.22,.85,.3,1.4),background-color .25s}
+:is(.header,.site-header) button:active,.hero .btn:active,.hero-actions a:active,.project .open:active,.spin:active{scale:.95}
+.kinetic{position:relative;transform:perspective(1100px) translate3d(0,calc(var(--travel,0)*15px),0) rotateX(calc(var(--pitch,0deg) + var(--travel,0)*-5deg)) rotateY(var(--yaw,0deg))!important;transition:transform .62s cubic-bezier(.18,.76,.24,1),box-shadow .35s,border-color .35s!important}
+.kinetic:is(.productImage,.heroVisual,.detailShot,.drink,.atlas-map,.scene,.project,.course,.world-card):after{content:"";position:absolute;display:block;inset:0;pointer-events:none;z-index:2;border-radius:inherit;background:radial-gradient(ellipse at var(--shine-x,20%) var(--shine-y,0%),#ffffff24,transparent 48%);mix-blend-mode:screen}
+.kinetic:is(.project,.course){animation:none}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  :is(.section-head,.sectionHead,.heading,.introgrid,.intro-strip h2,.step,.principle,.manifestoCopy,.weekly-copy,.quick-tools h2,.final h2){animation:glass-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 88%}
+  @keyframes glass-arrival{from{opacity:.48;translate:0 32px;scale:.965}to{opacity:1;translate:0;scale:1}}
+ }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.kinetic{transform:none!important;transition:none!important}.kinetic:after{display:none!important}}
+
+html:has(body.lock){scroll-behavior:auto;scroll-padding:0}#closeBag{width:44px;height:44px;right:12px;top:12px}
+:root{--lens:#fffef1b8;--edge-light:#fff9;--specular:#fffc}
+.header{padding-inline:3vw}.bagbtn,.navlinks.show,.btn,.dialog{border-radius:28px}.hero{margin:0 1vw;border-radius:26px}
+.heroVisual.kinetic{border-radius:24px;overflow:hidden;transform:perspective(1200px) scale(1.065) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg))!important}
+.heroCopy{z-index:1}.hero .btn.secondary{--lens:#33221980;padding:12px 18px;border:1px solid #fff6}
+.swatches{--lens:#372a2044;padding:6px 15px 6px 8px}.productImage,.detailShot{border-radius:23px;overflow:hidden}
+#look{border-radius:40px}.dialogInfo,.checkoutPanel,.drawerPanel{--lens:#fffef4f2}
+@media(max-width:760px){.hero{margin-inline:2vw}.swatches{padding:3px 6px;--lens:#fff8}.hero .actions{gap:9px}.hero .btn.secondary{padding:11px}.header{gap:3px}.heroVisual.kinetic{transform:perspective(1200px) rotateX(calc(var(--travel,0)*-3deg))!important}}
+</style></head>
 <body>
 <div class="announcement" data-t="announcement">CITRUS 001 · MƏHDUD SAYDA BURAXILIŞ · TƏKRAR İSTEHSAL YOXDUR</div>
 <header class="header"><a class="brand" href="#" aria-label="ONEDROP home">ONE<span>DROP</span></a>
@@ -644,4 +675,54 @@ applyCheckoutLanguage();
 <script>
 (()=>{const targets=document.querySelectorAll('.sectionHead,.product,.manifestoCopy,.principle,.detailShot,.nextCard,.faqItem,.contact h2,.contact p');targets.forEach(el=>el.classList.add('reveal'));if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return}document.documentElement.classList.add('reveal-ready');const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});targets.forEach(el=>io.observe(el))})();
 </script>
-</body></html>
+<script>// Native scrolling stays in charge of touch momentum, anchors and keyboard navigation.
+(()=>{
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const selector='.project,.course,.atlas-map,.show-slide,.heroVisual,.productImage,.detailShot,.drink,.world-card,.prism,.scene,.topic-chapters>a';
+ const visible=new Set();
+ const observer=new IntersectionObserver(list=>{for(const {target,isIntersecting} of list){
+   if(isIntersecting)visible.add(target);else visible.delete(target);
+ }schedule()},{rootMargin:'100px'});
+ let frame=0,selected=null;
+ function update(){
+   frame=0;if(media.matches)return;
+   const height=window.innerHeight;
+   const coords=Array.from(visible,el=>[el,el.getBoundingClientRect()]);
+   for(const [el,r] of coords){
+     const y=Math.min(1,Math.max(-1,(r.top+r.height/2-height/2)*2/(height+r.height)));
+     el.style.setProperty('--travel',y.toFixed(3));
+   }
+ }
+ function schedule(){if(!frame&&!media.matches)frame=requestAnimationFrame(update)}
+ function reset(){
+   if(!selected)return;
+   for(const name of ['--pitch','--yaw','--shine-x','--shine-y'])selected.style.removeProperty(name);
+   selected=null;
+ }
+ function track(e){
+  if(media.matches)return;
+  const el=e.target.closest?.(selector);
+  if(el!==selected)reset();
+  if(!el)return;
+  selected=el;
+  const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  el.style.setProperty('--pitch',(0.5-y)*9+'deg');
+  el.style.setProperty('--yaw',(x-.5)*11+'deg');
+  el.style.setProperty('--shine-x',100*x+'%');el.style.setProperty('--shine-y',100*y+'%');
+ }
+ function bind(){
+  observer.disconnect();visible.clear();reset();
+  document.querySelectorAll(selector).forEach(el=>{el.classList.add('kinetic');observer.observe(el)});
+  schedule();
+ }
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+ document.addEventListener('pointermove',track,{passive:true});
+ document.addEventListener('pointerdown',track,{passive:true});
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')reset()});
+ document.addEventListener('pointercancel',reset);document.documentElement.addEventListener('pointerleave',reset);
+ media.addEventListener('change',bind);
+ const root=document.querySelector('#menuGrid, main.flex-1');
+ if(root)new MutationObserver(bind).observe(root,{childList:true,subtree:root.matches('main')});
+ bind();
+})();
+</script></body></html>
