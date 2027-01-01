@@ -304,6 +304,32 @@ html:has(body.lock){scroll-behavior:auto;scroll-padding:0}#closeBag{width:44px;h
 .swatches{--lens:#372a2044;padding:6px 15px 6px 8px}.productImage,.detailShot{border-radius:23px;overflow:hidden}
 #look{border-radius:40px}.dialogInfo,.checkoutPanel,.drawerPanel{--lens:#fffef4f2}
 @media(max-width:760px){.hero{margin-inline:2vw}.swatches{padding:3px 6px;--lens:#fff8}.hero .actions{gap:9px}.hero .btn.secondary{padding:11px}.header{gap:3px}.heroVisual.kinetic{transform:perspective(1200px) rotateX(calc(var(--travel,0)*-3deg))!important}}
+
+/* Optical glass v3 */
+:root{--glint:#bc955924;--rim:inset 0 1px 1px #fffd,inset 1px 0 2px #ffffff57,inset -1px -2px 3px #ffffff24,0 12px 36px -17px #08091a66}
+html body header:is(.header,.site-header){
+ border-radius:36px;box-shadow:var(--rim);border-color:var(--edge-light);
+ background:linear-gradient(115deg,#ffffff21,transparent 31%,transparent 68%,#ffffff12),radial-gradient(ellipse at 24% 0%,var(--specular),transparent 64%),var(--lens)!important;
+ -webkit-backdrop-filter:saturate(185%) blur(26px);backdrop-filter:saturate(185%) blur(26px)}
+html body header nav a{transition:background-color .32s,color .32s,box-shadow .32s;border-radius:30px}
+header nav a:is(:hover,:focus-visible){background-color:var(--glint);box-shadow:inset 0 1px #ffffff70}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:scroll()) and (animation-range:entry 10% entry 90%){
+  html body header:is(.header,.site-header){animation:dock linear both;animation-timeline:scroll(root);animation-range:0px 190px}
+  @keyframes dock{to{scale:.965;translate:0 -4px;box-shadow:var(--rim),0 5px 21px -9px #0004}}
+  :is(.product,.detailShot,.faq details){animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+  @keyframes lift{from{opacity:.26;translate:0 40px;scale:.964}to{opacity:1;translate:0;scale:1}}
+  :is(.heroCopy){animation:recede linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
+  @keyframes recede{to{scale:.95;translate:0 5vh;opacity:.6}}
+ }
+}
+@media(prefers-reduced-motion:reduce){html body .kinetic.kinetic{transform:none!important}}
+
+.product .productInfo{position:relative;margin:-26px 10px 0;padding:18px;border:1px solid #fffa;border-radius:23px;background:#fffdf4dc;color:#292318;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--rim)}
+.productImage img{transition:scale .88s cubic-bezier(.22,.68,.28,1)}
+@media(hover:hover){.product:hover .productImage img{scale:1.045}}
+.header .bagbtn{box-shadow:var(--rim)}
 </style></head>
 <body>
 <div class="announcement" data-t="announcement">CITRUS 001 · MƏHDUD SAYDA BURAXILIŞ · TƏKRAR İSTEHSAL YOXDUR</div>
