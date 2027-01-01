@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="az">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1efe9">
 <meta name="description" content="ONEDROP — düşünülmüş gündəlik geyimlər. Məhdud sayda buraxılışlar. Less, but better.">
 <meta property="og:type" content="website"><meta property="og:title" content="ONEDROP — Less, but better."><meta property="og:description" content="Bir konsept. Bir rəng hekayəsi. Bir kiçik detal.">
@@ -291,7 +291,7 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
   :is(.section-head,.sectionHead,.heading,.introgrid,.intro-strip h2,.step,.principle,.manifestoCopy,.weekly-copy,.quick-tools h2,.final h2){animation:glass-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 88%}
-  @keyframes glass-arrival{from{opacity:.48;translate:0 32px;scale:.965}to{opacity:1;translate:0;scale:1}}
+  @keyframes glass-arrival{from{opacity:.7;translate:0 14px;scale:.99}to{opacity:1;translate:0;scale:1}}
  }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.kinetic{transform:none!important;transition:none!important}.kinetic:after{display:none!important}}
@@ -318,10 +318,10 @@ header nav a:is(:hover,:focus-visible){background-color:var(--glint);box-shadow:
  @supports(animation-timeline:scroll()) and (animation-range:entry 10% entry 90%){
   html body header:is(.header,.site-header){animation:dock linear both;animation-timeline:scroll(root);animation-range:0px 190px}
   @keyframes dock{to{scale:.965;translate:0 -4px;box-shadow:var(--rim),0 5px 21px -9px #0004}}
-  :is(.product,.detailShot,.faq details){animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
-  @keyframes lift{from{opacity:.26;translate:0 40px;scale:.964}to{opacity:1;translate:0;scale:1}}
+  :is(.product,.detailShot,.faq details){animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 58%}
+  @keyframes lift{from{opacity:.62;translate:0 18px;scale:.989}to{opacity:1;translate:0;scale:1}}
   :is(.heroCopy){animation:recede linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
-  @keyframes recede{to{scale:.95;translate:0 5vh;opacity:.6}}
+  @keyframes recede{to{scale:.978;translate:0 2svh;opacity:.84}}
  }
 }
 @media(prefers-reduced-motion:reduce){html body .kinetic.kinetic{transform:none!important}}
@@ -330,6 +330,38 @@ header nav a:is(:hover,:focus-visible){background-color:var(--glint);box-shadow:
 .productImage img{transition:scale .88s cubic-bezier(.22,.68,.28,1)}
 @media(hover:hover){.product:hover .productImage img{scale:1.045}}
 .header .bagbtn{box-shadow:var(--rim)}
+
+/* Native touch flow v4 */
+@media (hover:none), (pointer:coarse){
+ html{scroll-padding-top:calc(88px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+ body{background-attachment:scroll}
+ html body header:is(.header,.site-header){
+   top:max(6px,env(safe-area-inset-top,0px));
+   animation:none;scale:none;translate:none;
+   -webkit-backdrop-filter:blur(16px) saturate(155%);backdrop-filter:blur(16px) saturate(155%)
+ }
+ body :is(.project,.course,.drink-body,.world-card,.productInfo,.capital-result,.tool-links a){
+   -webkit-backdrop-filter:none;backdrop-filter:none
+ }
+ body .project{--lens:rgba(var(--accent),.19);transform-style:flat}
+ body .course{--lens:#191e37ed}
+ body .drink .drink-body{--lens:#321a1ef5}
+ body .product .productInfo{background:#fffdf4f5}
+ body :is(input,textarea,select):not([type=range]){font-size:max(16px,1rem)}
+ body :is(.drawerPanel,.checkoutPanel,.sheet,.mobile-nav,.dialogInfo){
+   max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px));
+   overflow-y:auto;overscroll-behavior-y:contain;
+   padding-bottom:max(24px,env(safe-area-inset-bottom,0px))
+ }
+ body footer{padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
+ @media (orientation:landscape){
+   body{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ body :is(.project,.course,.drink,.product,.heroCopy,.lead,.hero-content,.home-hero-content,.reveal-on-scroll){animation:none!important;transition:none!important;opacity:1;transform:none}
+}
 </style></head>
 <body>
 <div class="announcement" data-t="announcement">CITRUS 001 · MƏHDUD SAYDA BURAXILIŞ · TƏKRAR İSTEHSAL YOXDUR</div>
@@ -703,6 +735,7 @@ applyCheckoutLanguage();
 </script>
 <script>// Native scrolling stays in charge of touch momentum, anchors and keyboard navigation.
 (()=>{
+ if (matchMedia('(hover:none), (pointer:coarse)').matches) return;
  const media=matchMedia('(prefers-reduced-motion: reduce)');
  const selector='.project,.course,.atlas-map,.show-slide,.heroVisual,.productImage,.detailShot,.drink,.world-card,.prism,.scene,.topic-chapters>a';
  const visible=new Set();
